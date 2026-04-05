@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Oracle | Autonomous Data Vendor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #020617; color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .glass-panel { background: rgba(15, 23, 42, 0.7); border: 1px solid #1e293b; backdrop-filter: blur(10px); }
+        .glow-text { text-shadow: 0 0 15px rgba(16, 185, 129, 0.5); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-white">
+
+    <nav class="w-full p-6 flex justify-between items-center border-b border-slate-800">
+        <div class="font-bold text-xl tracking-wider flex items-center gap-2">
+            <span class="text-emerald-400 text-2xl">🌿</span> ECO-ORACLE
+        </div>
+        <div class="text-xs font-mono bg-slate-800 px-3 py-1 rounded text-emerald-400 border border-emerald-900">
+            STATUS: ACTIVE MERCHANT
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-6xl mx-auto px-6 py-12 w-full">
+        
+        <div class="text-center mb-16 space-y-4">
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-4">
+                The World's First <br>
+                <span class="text-emerald-400 glow-text">Autonomous Data Vendor</span>
+            </h1>
+            <p class="text-xl text-slate-400 max-w-2xl mx-auto">
+                AI agents consume data. Eco-Oracle sells it. Browse premium, verified hydrobiological datasets gated by the PayWithLocus micro-transaction suite.
+            </p>
+        </div>
+
+        <h2 class="text-2xl font-bold mb-6 border-b border-slate-800 pb-2">Available Data Assets</h2>
+        
+        <div class="grid md:grid-cols-2 gap-6">
+            
+            <div class="glass-panel p-6 rounded-xl hover:border-emerald-500/50 transition-colors">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Ikpoba River (Main Station)</h3>
+                        <p class="text-sm font-mono text-slate-400 mt-1">Asset ID: ECO-IKP-001</p>
+                    </div>
+                    <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-full text-sm font-bold">
+                        $0.50 USDC
+                    </span>
+                </div>
+                <p class="text-slate-300 text-sm mb-6">
+                    Contains verified physico-chemical parameters and raw taxonomic counts for Daphnia, Cyclops, Bosmina, and Rotifers. Includes automated Shannon-Wiener index calculation.
+                </p>
+                <button onclick="buyData('ikpoba_main')" class="w-full bg-slate-800 hover:bg-emerald-600 text-white font-bold py-3 rounded transition-colors border border-slate-700 hover:border-emerald-500">
+                    Buy Data via Locus
+                </button>
+            </div>
+
+            <div class="glass-panel p-6 rounded-xl hover:border-emerald-500/50 transition-colors">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Guinness Station (Industrial)</h3>
+                        <p class="text-sm font-mono text-slate-400 mt-1">Asset ID: ECO-GUI-002</p>
+                    </div>
+                    <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-full text-sm font-bold">
+                        $0.50 USDC
+                    </span>
+                </div>
+                <p class="text-slate-300 text-sm mb-6">
+                    High-value environmental stress data. Captures hypoxic conditions and pollution-tolerant species mapping near industrial runoff zones.
+                </p>
+                <button onclick="buyData('guinness_station')" class="w-full bg-slate-800 hover:bg-emerald-600 text-white font-bold py-3 rounded transition-colors border border-slate-700 hover:border-emerald-500">
+                    Buy Data via Locus
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="w-full border-t border-slate-800 mt-12 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            
+            <div class="text-slate-400 text-sm text-center md:text-left">
+                <p class="font-bold text-white mb-1">Eco-Oracle v1.0</p>
+                <p>Built for the Locus Paygentic Hackathon</p>
+            </div>
+
+            <div class="flex gap-4">
+                <a href="https://github.com/0xNexuz" target="_blank" class="text-slate-400 hover:text-emerald-400 transition-colors font-mono text-sm border border-slate-700 px-4 py-2 rounded">
+                    [ GitHub ]
+                </a>
+                <a href="https://twitter.com/magnuskrypt" target="_blank" class="text-slate-400 hover:text-emerald-400 transition-colors font-mono text-sm border border-slate-700 px-4 py-2 rounded">
+                    [ Twitter/X ]
+                </a>
+                <a href="mailto:your.email@example.com" class="text-slate-400 hover:text-emerald-400 transition-colors font-mono text-sm border border-slate-700 px-4 py-2 rounded">
+                    [ Email ]
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        async function buyData(station) {
+            try {
+                alert(`Contacting Eco-Oracle Agent for ${station} dataset...`);
+                
+                // 1. Ask your local agent to generate an invoice
+                // NOTE: Once you use Ngrok, replace 'http://localhost:3000' with your Ngrok URL!
+                const response = await fetch(`http://localhost:3000/api/buy-data/${station}`);
+                const data = await response.json();
+
+                if (data.checkoutUrl) {
+                    // 2. Redirect the user to the Locus Checkout Page
+                    window.location.href = data.checkoutUrl;
+                } else {
+                    alert("Error generating Locus Invoice.");
+                }
+            } catch (error) {
+                alert("Agent is offline. Make sure node oracle.js is running!");
+                console.error(error);
+            }
+        }
+    </script>
+</body>
+</html>
